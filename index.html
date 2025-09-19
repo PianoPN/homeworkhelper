@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Planner • Pink</title>
+  <meta name="description" content="เว็บไซต์ช่วยเตือนการบ้านและตารางเรียน พร้อมล็อกอิน/สมัครสมาชิก ธีมสีชมพู ปุ่มลอย" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="dot"></span> HOMEWORK HELPER</div>
+      <div class="nav-right">
+        <span id="userLabel" class="muted">Guest</span>
+        <button id="logoutBtn" class="btn small ghost" style="display:none">ออกจากระบบ</button>
+        <button id="notifyBtn" class="btn small solid" title="อนุญาตการแจ้งเตือน">เปิดแจ้งเตือน</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- AUTH -->
+    <section id="authView" class="auth">
+      <div class="card" style="width:min(640px, 94vw)">
+        <div class="inline" style="justify-content:space-between">
+          <h2 style="margin:0">เข้าสู่ระบบ / สมัครสมาชิก</h2>
+          <div class="switcher" role="tablist" aria-label="auth switch">
+            <button id="tabLogin" class="active" role="tab">เข้าสู่ระบบ</button>
+            <button id="tabSignup" role="tab">สมัครสมาชิก</button>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <!-- Login form -->
+        <form id="loginForm">
+          <div class="row">
+            <div>
+              <label for="loginUser">ชื่อผู้ใช้</label>
+              <input id="loginUser" required placeholder="เช่น littlepink" />
+            </div>
+            <div>
+              <label for="loginPass">รหัสผ่าน</label>
+              <input id="loginPass" type="password" required />
+            </div>
+          </div>
+          <div class="inline">
+            <button class="btn solid" type="submit">เข้าสู่ระบบ</button>
+            <small class="muted">*เดโม่เพื่อการศึกษา (เก็บข้อมูลในเบราว์เซอร์)</small>
+          </div>
+        </form>
+        <!-- Signup form -->
+        <form id="signupForm" style="display:none">
+          <div class="row">
+            <div>
+              <label for="signUser">ชื่อผู้ใช้</label>
+              <input id="signUser" required />
+            </div>
+            <div>
+              <label for="signPass">รหัสผ่าน</label>
+              <input id="signPass" type="password" required />
+            </div>
+          </div>
+          <div class="inline">
+            <button class="btn solid" type="submit">สมัครสมาชิก</button>
+            <small class="muted">*อย่าใช้รหัสจริง</small>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="appView" style="display:none">
+      <div class="inline" style="justify-content:space-between; margin-bottom:10px">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="homeworks">การบ้าน</button>
+          <button class="tab" data-tab="schedule">ตารางเรียน</button>
+          <button class="tab" data-tab="upcoming">ใกล้ครบกำหนด</button>
+        </div>
+        <div class="inline">
+          <span class="chip" id="todayLabel"></span>
+        </div>
+      </div>
+
+      <div id="tab-homeworks" class="grid">
+        <div class="card">
+          <h3>เพิ่มการบ้าน</h3>
+          <p class="muted">ใส่ชื่อวิชา รายละเอียด และวันครบกำหนด</p>
+          <form id="hwForm">
+            <div class="row">
+              <div>
+                <label for="hwSubject">วิชา</label>
+                <input id="hwSubject" placeholder="เช่น คณิตศาสตร์" required />
+              </div>
+              <div>
+                <label for="hwDue">วันครบกำหนด</label>
+                <input id="hwDue" type="datetime-local" required />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="hwDetail">รายละเอียด</label>
+                <input id="hwDetail" placeholder="เช่น แบบฝึกหัดหน้า 42 ข้อ 1–10" />
+              </div>
+              <div>
+                <label for="hwLead">แจ้งเตือนล่วงหน้า</label>
+                <select id="hwLead">
+                  <option value="1440">1 วัน</option>
+                  <option value="360">6 ชั่วโมง</option>
+                  <option value="60">1 ชั่วโมง</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn solid" type="submit">เพิ่มการบ้าน</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>รายการการบ้าน</h3>
+          <div id="hwList" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-schedule" class="grid" style="display:none">
+        <div class="card">
+          <h3>เพิ่มตารางเรียน</h3>
+          <form id="scForm">
+            <div class="row-3">
+              <div>
+                <label for="scSubject">วิชา</label>
+                <input id="scSubject" required placeholder="เช่น ภาษาไทย" />
+              </div>
+              <div>
+                <label for="scDay">วัน</label>
+                <select id="scDay">
+                  <option value="1">จันทร์</option>
+                  <option value="2">อังคาร</option>
+                  <option value="3">พุธ</option>
+                  <option value="4">พฤหัสบดี</option>
+                  <option value="5">ศุกร์</option>
+                  <option value="6">เสาร์</option>
+                  <option value="0">อาทิตย์</option>
+                </select>
+              </div>
+              <div>
+                <label for="scRoom">ห้อง</label>
+                <input id="scRoom" placeholder="เช่น 4/2 หรือ 2102" />
+              </div>
+            </div>
+            <div class="row-3">
+              <div>
+                <label for="scStart">เริ่ม</label>
+                <input id="scStart" type="time" required />
+              </div>
+              <div>
+                <label for="scEnd">สิ้นสุด</label>
+                <input id="scEnd" type="time" required />
+              </div>
+              <div style="align-self:end">
+                <button class="btn solid" type="submit">เพิ่มวิชา</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="inline" style="justify-content:space-between">
+            <h3>ดูตารางเรียน</h3>
+            <div class="inline">
+              <button id="viewDaily" class="btn small ghost" aria-pressed="true">รายวัน</button>
+              <button id="viewWeekly" class="btn small ghost">รายสัปดาห์</button>
+            </div>
+          </div>
+          <div id="scheduleView"></div>
+        </div>
+      </div>
+
+      <div id="tab-upcoming" class="grid" style="display:none">
+        <div class="card">
+          <h3>งานที่ใกล้ครบกำหนด</h3>
+          <p class="muted">ภายใน 48 ชั่วโมงถัดไป</p>
+          <div id="nearList" class="list"></div>
+        </div>
+        <div class="card">
+          <h3>สรุป</h3>
+          <div id="summaryBox" class="inline" style="gap:12px"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
